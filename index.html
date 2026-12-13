@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Standalone Robotics Pvt. Ltd. | Engineering Intelligent Robotics</title>
+<meta name="description" content="Standalone Robotics Pvt. Ltd. specializes in Robot-as-a-Service (RaaS), autonomous systems and industrial automation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--blue:#0B66B2;--blue-d:#084E8A;--navy:#0F2747;--amber:#F5A200;--ink:#17233A;--muted:#5A6678;--bg:#fff;--soft:#F2F5F9;--tint:#DCEBF8;--line:#E1E7EF;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0)}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 5vw}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--navy)}
+.logo img{height:44px;width:auto;display:block}
+nav{display:flex;gap:26px;font-size:14px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--blue);border-color:var(--blue)}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font:600 14px inherit;font-family:inherit;text-decoration:none;border:1.5px solid var(--blue);cursor:pointer;transition:.2s}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.g{background:#fff;color:var(--blue)}.btn.g:hover{background:var(--tint)}
+.menu{display:none;background:none;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.menu span{display:block;width:20px;height:2px;background:var(--navy);margin:4px 0}
+.hero{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,90px) 5vw;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow,.lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1{font-size:clamp(34px,5.4vw,66px);line-height:1.06;letter-spacing:-.03em;margin:.3em 0;color:var(--navy)}
+h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--muted);font-size:18px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.art{width:100%;height:auto;max-width:460px;justify-self:center}
+section.s{padding:clamp(48px,7vw,96px) 5vw}
+.wrap{max-width:1180px;margin:0 auto}
+.band{background:var(--soft)}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.1;letter-spacing:-.025em;margin:.3em 0 .5em;max-width:820px;color:var(--navy)}
+.lead{color:var(--muted);font-size:18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:38px}
+.card{background:var(--soft);border-radius:var(--r);padding:28px;border:1px solid transparent;transition:.2s}
+.band .card{background:#fff;border-color:var(--line)}
+.card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,39,71,.1)}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:15px}
+.num{display:block;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--blue);margin-bottom:12px}
+.tag{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:3px 10px;border-radius:999px;background:#fff}
+.feature{background:var(--tint);border-radius:28px;padding:clamp(28px,5vw,56px)}
+.tech{display:grid;grid-template-columns:260px 1fr;gap:36px;margin-top:38px}
+.tabs{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.tabs button{text-align:left;background:none;border:0;border-radius:12px;padding:12px 16px;font:500 15px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.tabs button:hover{background:var(--soft)}.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;align-self:start}
+.panel h3{margin:0;font-size:26px;color:var(--navy)}
+.chips,.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chips span,.pills span{border:1px solid var(--line);background:var(--soft);padding:8px 16px;border-radius:999px;font-size:14px;color:var(--ink)}
+.pills span{background:#fff;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:30px}
+.flow div{background:var(--soft);border-radius:16px;padding:20px;font-weight:600;color:var(--navy)}
+.flow b{display:block;color:var(--blue);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;max-width:860px;background:var(--soft);border-radius:var(--r);padding:30px}
+.band form{background:#fff;border:1px solid var(--line)}
+.f{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0}
+.err{border-color:#C0392B!important}
+.msg{grid-column:1/-1;font-size:14px;min-height:20px;color:var(--blue);font-weight:600}.msg.bad{color:#C0392B}
+.copy{background:none;border:0;color:var(--blue);font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline;padding:0;margin-left:6px}
+footer{background:var(--navy);color:#C7D3E4;padding:52px 5vw;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px}
+footer h4{color:#fff;margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+footer img{height:70px;background:#fff;border-radius:12px;padding:6px}
+.top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0));width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 20px rgba(11,102,178,.35)}.top.show{opacity:1;pointer-events:auto}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+.menu{display:block}
+nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 5vw 16px;display:none}
+nav.open{display:flex}nav a{padding:12px 0}
+.hero{grid-template-columns:1fr}.art{max-width:320px}
+.tech{grid-template-columns:1fr}.tabs{flex-direction:row;flex-wrap:wrap}
+form{grid-template-columns:1fr}.login{display:none}}
+/* ---------- animations ---------- */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(5);opacity:0}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.2)}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes sway{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes shine{0%,60%{left:-120%}100%{left:160%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,162,0,.6)}100%{box-shadow:0 0 0 10px rgba(245,162,0,0)}}
+@keyframes grow{from{width:0}to{width:36px}}
+main{position:relative;overflow:hidden;isolation:isolate}
+main::before,main::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+main::before{width:520px;height:520px;right:-120px;top:-80px;background:radial-gradient(circle,rgba(11,102,178,.18),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+main::after{width:380px;height:380px;left:-120px;top:260px;background:radial-gradient(circle,rgba(245,162,0,.16),transparent 65%);animation:drift 18s ease-in-out infinite alternate-reverse}
+.hero>div:first-child>*{animation:up .8s backwards}
+.hero>div:first-child>:nth-child(2){animation-delay:.12s}.hero>div:first-child>:nth-child(3){animation-delay:.24s}.hero>div:first-child>:nth-child(4){animation-delay:.36s}
+.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:8px;animation:pulse 1.8s infinite}
+h1 em{background:linear-gradient(90deg,var(--blue),#3FA0E8,var(--amber),var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+.art{transition:transform .25s ease-out}
+.art g{transform-box:fill-box;transform-origin:center;animation:float 5s ease-in-out infinite}
+.art g:nth-of-type(1){animation-duration:4.2s}.art g:nth-of-type(2){animation-duration:5.4s;animation-delay:-1s}.art g:nth-of-type(3){animation-duration:6s;animation-delay:-2s}.art g:nth-of-type(4){animation-duration:4.8s;animation-delay:-.5s}.art g:nth-of-type(5){animation-duration:5.8s;animation-delay:-3s}
+.art g:nth-of-type(3) circle{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.art>circle:last-of-type{animation:float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.art .ring{transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}.art .ring+.ring{animation-delay:1.5s}
+.btn{position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,102,178,.25)}
+.btn.p::after{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 4.5s infinite}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .45s}
+.card:hover::before{width:100%}
+.lbl::after{content:"";display:block;height:3px;width:0;background:var(--amber);border-radius:3px;margin-top:6px}
+.rv.in .lbl::after{animation:grow .8s .3s forwards}
+.rv.in .card,.rv.in .flow div,.rv.in .pills span{animation:up .6s backwards;animation-delay:calc(var(--i,0)*70ms)}
+.flow div{transition:.25s}.flow div:hover{background:var(--tint);transform:translateY(-4px)}
+.pills span{transition:.2s}.pills span:hover,.chips span:hover{background:var(--tint);border-color:var(--blue);transform:translateY(-2px)}
+.chips span{animation:pop .4s backwards;animation-delay:calc(var(--i,0)*60ms);transition:.2s}
+.panel{transition:box-shadow .3s}.panel:hover{box-shadow:0 14px 34px rgba(15,39,71,.08)}
+.feature{background:linear-gradient(120deg,var(--tint),#EEF5FC,var(--tint));background-size:200% 100%;animation:sway 9s ease-in-out infinite alternate}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--amber))}
+header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,39,71,.09)}
+.top:hover{transform:translateY(-3px)}
+/* ---------- section illustrations ---------- */
+@keyframes swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drive{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+@keyframes belt{from{transform:translateX(-70px)}to{transform:translateX(310px)}}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes dot{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1.25);opacity:1}}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.sp-r svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.sc .fl{transform-box:fill-box;transform-origin:center;animation:float 5s ease-in-out infinite}
+.sc .dt,.sc .rg{transform-box:fill-box;transform-origin:center}
+.sc .dt{animation:dot 1.3s infinite}
+.sc .rg{animation:ring 2.6s ease-out infinite}
+.sc .sw{transform-origin:170px 192px;animation:swing 3.2s ease-in-out infinite alternate}
+.sc .sp{transform-origin:140px 150px;animation:spin 16s linear infinite}
+.sc .sp2{transform-origin:225px 88px;animation:spin 10s linear infinite reverse}
+.sc .dr{animation:drive 5s ease-in-out infinite alternate}
+.sc .bt{animation:belt 7s linear infinite}
+.sc .tr{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@media(max-width:860px){.split{grid-template-columns:1fr}.sp-r svg{max-width:260px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important;transition:none!important}h1 em{color:var(--blue);background:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header><div class="bar">
+<a class="logo" href="#home" id="logo" aria-label="Standalone Robotics Pvt Ltd"><span id="logoTxt">STANDALONE ROBOTICS</span></a>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#technology">Technology</a><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="home">
+<div class="hero">
+<div>
+<div class="eyebrow">Robot-as-a-Service · Autonomous Systems · Industrial Automation</div>
+<h1>Engineering intelligent robotics. <em>Automating the real world.</em></h1>
+<p>From autonomous systems to intelligent industrial automation, we engineer technologies that transform how businesses operate.</p>
+<div class="btns"><a class="btn p" href="#technology">Explore Our Technology</a><a class="btn g" href="#contact">Discuss Your Project</a></div>
+</div>
+<svg class="art" viewBox="0 0 400 380" role="img" aria-label="Illustration of stacked automation modules">
+<defs>
+<linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#0B66B2"/><stop offset="1" stop-color="#4FA3E3"/></linearGradient>
+<linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#F5A200"/><stop offset="1" stop-color="#FFD267"/></linearGradient>
+<linearGradient id="gn" x1="0" x2="1"><stop offset="0" stop-color="#0F2747"/><stop offset="1" stop-color="#3C5A85"/></linearGradient>
+<linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#6B7686"/><stop offset="1" stop-color="#AEB8C6"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="340" rx="170" ry="26" fill="#0F2747" opacity=".08"/>
+<g><rect x="40" y="210" width="62" height="120" rx="31" fill="url(#gg)"/><ellipse cx="71" cy="216" rx="31" ry="11" fill="#C9D1DC"/></g>
+<g><rect x="108" y="170" width="62" height="165" rx="31" fill="url(#gb)"/><ellipse cx="139" cy="176" rx="31" ry="11" fill="#7FBBEF"/></g>
+<g><rect x="176" y="70" width="104" height="250" rx="16" fill="url(#gn)"/><rect x="188" y="86" width="80" height="120" rx="8" fill="#0A1A32"/><circle cx="212" cy="140" r="6" fill="#F5A200"/><circle cx="244" cy="140" r="6" fill="#F5A200"/><path d="M214 166q14 12 28 0" stroke="#F5A200" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="196" y="230" width="64" height="8" rx="4" fill="#5B7BA8"/><rect x="196" y="250" width="40" height="8" rx="4" fill="#5B7BA8"/></g>
+<g><rect x="286" y="190" width="62" height="145" rx="31" fill="url(#ga)"/><ellipse cx="317" cy="196" rx="31" ry="11" fill="#FFE4A0"/></g>
+<g><rect x="338" y="240" width="40" height="90" rx="20" fill="url(#gb)"/></g>
+<circle class="ring" cx="228" cy="48" r="16" fill="none" stroke="#0B66B2" stroke-width="2"/><circle class="ring" cx="228" cy="48" r="16" fill="none" stroke="#F5A200" stroke-width="2"/><circle cx="228" cy="48" r="16" fill="url(#ga)"/>
+</svg>
+</div>
+
+<section class="s band" id="about"><div class="wrap rv">
+<div class="lbl">About</div>
+<h2>Engineering intelligent machines. Automating real-world operations.</h2>
+<p class="lead">Standalone Robotics Pvt. Ltd. specializes in Robot-as-a-Service (RaaS), autonomous systems and industrial automation. We develop and deploy intelligent robotic solutions for manufacturing and industrial applications, integrating AI, machine vision, IoT, robotic manipulators and advanced automation, so businesses can adopt scalable, cost-effective automation through flexible RaaS models.</p>
+<div class="grid">
+<div class="card"><span class="num">LEADERSHIP</span><h3>Jayvikram Durairaja</h3><p>Director, Chief Executive Officer. Robotics &amp; Software Systems Lead.</p></div>
+<div class="card"><span class="num">LEADERSHIP</span><h3>Kabelesh T.S.</h3><p>Director, Chief Technology Officer. Hardware &amp; Embedded Systems Lead.</p></div>
+<div class="card"><span class="num">INCUBATION</span><h3>PSG STEP</h3><p>Working office at PSG STEP E-Lab, PSG College of Technology, Peelamedu, Coimbatore.</p></div>
+</div></div></section>
+
+<section class="s" id="technology"><div class="wrap rv">
+<div class="lbl">Technology</div>
+<h2>One engineering stack, from firmware to fleet.</h2>
+<div class="tech"><div class="tabs" id="tabs" role="tablist" aria-label="Technology areas"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"><h3 id="pt"></h3><div class="chips" id="chips"></div></div></div>
+</div></section>
+
+<section class="s band" id="products"><div class="wrap rv">
+<div class="lbl">Products</div>
+<h2>Autonomous systems built around real workflows.</h2>
+<div class="grid" id="prod"></div>
+<div class="pills" id="pa"></div>
+</div></section>
+
+<section class="s" id="solutions"><div class="wrap rv">
+<div class="lbl">Solutions</div><h2>Robot-as-a-Service and industrial automation.</h2>
+<div class="grid" id="sol"></div>
+</div></section>
+
+<section class="s band" id="industries"><div class="wrap rv">
+<div class="lbl">Industries</div><h2>Where intelligent automation applies.</h2>
+<div class="grid" id="ind"></div>
+<div class="lbl" style="margin-top:70px">Engineering lifecycle</div>
+<div class="flow" id="life"></div>
+</div></section>
+
+<section class="s" id="projects"><div class="wrap rv"><div class="feature">
+<div class="lbl">Projects</div><h2>Engineering projects.</h2>
+<p class="lead">Project case studies and client material are published only with permission. None are listed yet.</p>
+</div></div></section>
+
+<section class="s band" id="careers"><div class="wrap rv">
+<div class="lbl">Careers</div><h2>Build intelligent machines with us.</h2>
+<p class="lead">Engineering roles, robotics, mechanical design, embedded systems, AI/ML and software internships, and research opportunities.</p>
+<form id="apply" novalidate>
+<div><label for="a1">Full name</label><input id="a1" name="name" autocomplete="name" required></div><div><label for="a2">Email</label><input id="a2" type="email" name="email" autocomplete="email" required></div>
+<div><label for="a3">Phone</label><input id="a3" type="tel" name="phone" autocomplete="tel" required></div><div><label for="a4">College / department</label><input id="a4" name="college"></div>
+<div><label for="a5">Preferred position</label><select id="a5" name="pos"><option>Robotics internship</option><option>Mechanical design internship</option><option>Embedded systems internship</option><option>AI/ML internship</option><option>Software development internship</option><option>Engineering job</option><option>Research opportunity</option></select></div>
+<div><label for="a6">Availability</label><input id="a6" name="avail"></div>
+<div class="f"><label for="a7">Skills &amp; experience</label><textarea id="a7" name="skills" rows="3"></textarea></div>
+<div class="f"><label for="a8">Portfolio / GitHub / LinkedIn</label><input id="a8" name="link"></div>
+<div class="f"><button class="btn p" type="submit">Prepare application email</button></div><div class="msg" id="msg" role="status"></div>
+</form></div></section>
+
+<section class="s" id="contact"><div class="wrap rv">
+<div class="lbl">Contact</div><h2>Discuss your project.</h2>
+<div class="grid">
+<div class="card"><h3>Email &amp; phone</h3><p><a href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">contact@standalonerobotics.in</a><button class="copy" type="button" data-copy="contact@standalonerobotics.in">Copy</button></p></div>
+<div class="card"><h3>Registered office</h3><p>No. 39, C.N. Krishnasamy Road, Chepauk, Chennai, Tamil Nadu 600005</p></div>
+<div class="card"><h3>Working office</h3><p>PSG STEP E-Lab, E-Block, 3rd Floor, PSG College of Technology, Avinashi Road, Peelamedu, Coimbatore 641004</p></div>
+</div>
+<form id="enquiry" novalidate>
+<div><label for="c1">Full name</label><input id="c1" name="name" autocomplete="name" required></div><div><label for="c2">Email</label><input id="c2" type="email" name="email" autocomplete="email" required></div>
+<div><label for="c3">Phone</label><input id="c3" type="tel" name="phone" autocomplete="tel" required></div><div><label for="c4">Company / organisation</label><input id="c4" name="company" autocomplete="organization"></div>
+<div><label for="c5">Area of interest</label><select id="c5" name="interest"><option>Robot-as-a-Service (RaaS)</option><option>Autonomous Mobile Robots (AMR)</option><option>Warehouse &amp; material handling</option><option>Industrial automation</option><option>Machine vision / AI</option><option>Embedded / custom robotics</option><option>General enquiry</option></select></div>
+<div><label for="c6">Project timeline</label><input id="c6" name="timeline"></div>
+<div class="f"><label for="c7">Project details</label><textarea id="c7" name="details" rows="3" required></textarea></div>
+<div class="f btns" style="margin-top:0"><button class="btn p" type="submit">Send enquiry via email</button><button class="btn g" type="button" id="waSend">Send via WhatsApp</button><a class="btn g" href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry">Email directly</a><a class="btn g" href="https://wa.me/919884299100?text=Hello%20Standalone%20Robotics%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp directly</a></div><div class="msg" id="cmsg" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><span id="logoFt" style="color:#fff;font-weight:700;letter-spacing:.12em">STANDALONE ROBOTICS</span><h4 style="margin-top:18px">Standalone Robotics Private Limited</h4>CIN U28299TN2026PTC197520<br>standalonerobotics.in</div>
+<div><h4>Contact</h4><a href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">contact@standalonerobotics.in</a></div>
+<div><h4>&copy; 2026</h4>Engineering Intelligent Machines. Automating Real-World Operations.</div>
+</div></footer>
+<button class="top" id="top" aria-label="Back to top">&#8593;</button>
+
+<script>
+const LOGO="./Standalone Robotics Pvt Ltd - Logo.jpg";
+document.documentElement.classList.add('js');
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
+if(LOGO){document.getElementById('logoTxt').outerHTML='<img src="'+LOGO+'" alt="Standalone Robotics Pvt Ltd">';document.getElementById('logoFt').outerHTML='<img src="'+LOGO+'" alt="Standalone Robotics Pvt Ltd">'}
+const $=id=>document.getElementById(id);
+const T={"Robotics software":["ROS 2","Nav2","Mapping","SLAM","Localisation","Motion planning"],"Embedded systems":["ESP32","ESP8266","STM32","Raspberry Pi","Custom PCBs"],"Industrial control":["PLC","HMI","SCADA","VFD","Relays","Industrial sensors"],"Perception":["LiDAR","Depth cameras","Computer vision","Object detection","Sensor fusion"],"Connectivity":["MQTT","HTTP APIs","Wi-Fi","Bluetooth","LoRa","Cloud platforms"],"Mechanical engineering":["3D CAD","Mechanical assemblies","Actuator systems","Enclosures","Rapid prototyping"]};
+const tabs=$('tabs');
+function sel(k,focus){[...tabs.children].forEach(b=>{const on=b.textContent===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});$('pt').textContent=k;$('chips').innerHTML=T[k].map((x,i)=>'<span style="--i:'+i+'">'+x+'</span>').join('')}
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>sel(k);tabs.appendChild(b)});
+tabs.onkeydown=e=>{const ks=Object.keys(T),i=ks.indexOf(document.activeElement.textContent);if(i<0)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();sel(ks[(i+1)%ks.length],1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();sel(ks[(i+ks.length-1)%ks.length],1)}};
+sel("Robotics software");
+const L=a=>a.map((x,i)=>'<div class="card"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3>'+x+'</h3></div>').join('');
+$('prod').innerHTML=[["Quick-Commerce Management & Autonomous Fulfilment System","Order management, POS integration, delivery allocation, AMR task coordination, operations monitoring and autonomous fulfilment workflows."],["Industrial Maintenance & Machine-Support AMR","Autonomous tool transportation, machine-support workflows, request-based dispatch, task prioritisation and maintenance integration."],["Cafe Service & Table-Delivery AMR","Kitchen-to-table delivery, order identification, restaurant workflow integration and multilingual interaction."]].map((p,i)=>'<div class="card"><span class="num">PRODUCT 0'+(i+1)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p><span class="tag">Status to be confirmed</span></div>').join('');
+$('pa').innerHTML=["Agricultural rover","AI-enabled material handling","Predictive maintenance","Intelligent robotic manipulation","Industrial equipment automation","Environmental monitoring","Embedded automation platforms","Assistive robotic mechanisms"].map(x=>'<span>'+x+'</span>').join('');
+$('sol').innerHTML=L(["Robot-as-a-Service","Warehouse automation","Autonomous material handling","Industrial automation","Machine vision","Predictive maintenance","Custom robotics","Industrial IoT","Autonomous navigation","Embedded product development"]);
+$('ind').innerHTML=L(["Manufacturing and production","Warehousing and logistics","Quick commerce and retail","Hospitality and food service","Agriculture and agritech","Healthcare and assistive technology","Energy and sustainability","Research and education"]);
+$('life').innerHTML=["Requirement Analysis","Mechanical Design","Electronics Development","Embedded Software","Robotics Integration","Testing & Validation","Deployment & Commissioning","Final Handover"].map((x,i)=>'<div><b>PHASE '+(i+1)+'</b>'+x+'</div>').join('');
+
+/* mobile menu */
+const nav=$('nav'),menu=$('menu');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* scroll reveal, active nav, back-to-top */
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&spy.observe(s));
+const toTop=$('top');addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{passive:true});
+toTop.onclick=()=>scrollTo({top:0});
+
+/* section illustrations */
+const SH='<ellipse cx="170" cy="272" rx="140" ry="16" fill="#0F2747" opacity=".08"/>';
+const pins=(a,f)=>a.map(v=>f(v)).join('');
+const SC={
+about:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true">${SH}<g class="fl" style="animation-delay:-1s"><circle cx="80" cy="128" r="22" fill="url(#gg)"/><rect x="52" y="158" width="56" height="106" rx="28" fill="url(#gg)"/></g><g class="fl"><circle cx="170" cy="74" r="26" fill="url(#gb)"/><rect x="136" y="108" width="68" height="156" rx="34" fill="url(#gb)"/></g><g class="fl" style="animation-delay:-2.5s"><circle cx="260" cy="128" r="22" fill="url(#ga)"/><rect x="232" y="158" width="56" height="106" rx="28" fill="url(#ga)"/></g></svg>`,
+technology:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true">${SH}<path class="tr" d="M88 168H62V206" fill="none" stroke="#0B66B2" stroke-width="3"/><path class="tr" d="M252 168H278V196" fill="none" stroke="#F5A200" stroke-width="3"/><rect x="40" y="206" width="46" height="66" rx="23" fill="url(#gb)"/><rect x="255" y="196" width="46" height="76" rx="23" fill="url(#ga)"/>${pins([120,145,170,195,220],x=>`<rect x="${x-3}" y="78" width="6" height="14" rx="3" fill="#8CA0BC"/><rect x="${x-3}" y="228" width="6" height="14" rx="3" fill="#8CA0BC"/>`)}${pins([118,143,168,193],y=>`<rect x="88" y="${y-3}" width="14" height="6" rx="3" fill="#8CA0BC"/><rect x="238" y="${y-3}" width="14" height="6" rx="3" fill="#8CA0BC"/>`)}<g class="fl"><rect x="100" y="90" width="140" height="140" rx="20" fill="url(#gn)"/><rect x="128" y="118" width="84" height="84" rx="12" fill="#0A1A32"/><circle class="rg" cx="170" cy="160" r="12" fill="none" stroke="#F5A200" stroke-width="2"/><circle class="dt" cx="170" cy="160" r="10" fill="#F5A200"/></g></svg>`,
+products:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true"><rect x="20" y="258" width="300" height="6" rx="3" fill="#E1E7EF"/><path class="tr" d="M24 276H316" stroke="#C9D1DC" stroke-width="3" fill="none"/><g class="dr"><rect x="130" y="86" width="60" height="34" rx="6" fill="url(#ga)"/><rect x="108" y="118" width="104" height="12" rx="6" fill="url(#gg)"/><rect x="98" y="130" width="124" height="94" rx="24" fill="url(#gn)"/><rect x="114" y="146" width="92" height="40" rx="8" fill="#0A1A32"/><circle cx="146" cy="166" r="5" fill="#F5A200"/><circle cx="174" cy="166" r="5" fill="#F5A200"/><path d="M148 177q12 9 24 0" stroke="#F5A200" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="128" cy="232" r="17" fill="#3C5A85"/><circle cx="192" cy="232" r="17" fill="#3C5A85"/><circle cx="128" cy="232" r="6" fill="#fff"/><circle cx="192" cy="232" r="6" fill="#fff"/></g></svg>`,
+solutions:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true">${SH}<rect x="236" y="228" width="56" height="40" rx="8" fill="url(#gg)"/><rect x="40" y="206" width="40" height="64" rx="20" fill="url(#gb)"/><rect x="118" y="236" width="104" height="30" rx="12" fill="url(#gn)"/><g class="sw"><rect x="160" y="100" width="20" height="96" rx="10" fill="url(#gb)"/><rect x="150" y="58" width="9" height="34" rx="4.5" fill="url(#ga)"/><rect x="181" y="58" width="9" height="34" rx="4.5" fill="url(#ga)"/><circle cx="170" cy="100" r="14" fill="url(#ga)"/></g><circle cx="170" cy="192" r="18" fill="url(#gn)"/><circle class="dt" cx="170" cy="192" r="6" fill="#F5A200"/></svg>`,
+industries:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true"><rect x="40" y="40" width="150" height="140" rx="12" fill="#F2F5F9" stroke="#D3DCE8"/><rect x="52" y="110" width="126" height="6" rx="3" fill="#C9D1DC"/><rect x="52" y="168" width="126" height="6" rx="3" fill="#C9D1DC"/><rect x="56" y="76" width="34" height="34" rx="6" fill="url(#ga)"/><rect x="96" y="76" width="34" height="34" rx="6" fill="url(#gb)"/><rect x="136" y="76" width="34" height="34" rx="6" fill="url(#gg)"/><rect x="56" y="134" width="34" height="34" rx="6" fill="url(#gb)"/><rect x="96" y="134" width="34" height="34" rx="6" fill="url(#ga)"/><g class="fl"><rect x="232" y="124" width="58" height="52" rx="8" fill="url(#ga)"/><rect x="246" y="86" width="44" height="38" rx="8" fill="url(#gb)"/></g><rect x="20" y="226" width="300" height="22" rx="11" fill="url(#gn)"/>${pins([44,80,116,152,188,224,260,296],x=>`<circle cx="${x}" cy="237" r="4" fill="#8CA0BC"/>`)}<rect class="bt" x="20" y="196" width="44" height="30" rx="6" fill="url(#ga)"/><rect class="bt" style="animation-delay:-2.4s" x="20" y="196" width="44" height="30" rx="6" fill="url(#gb)"/><rect class="bt" style="animation-delay:-4.8s" x="20" y="196" width="44" height="30" rx="6" fill="url(#gg)"/></svg>`,
+careers:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true">${SH}<rect x="30" y="212" width="38" height="58" rx="19" fill="url(#gg)"/><g class="sp"><circle cx="140" cy="150" r="60" fill="none" stroke="url(#gn)" stroke-width="16" stroke-dasharray="15.7 15.7"/><circle cx="140" cy="150" r="52" fill="url(#gn)"/><circle cx="140" cy="150" r="18" fill="#fff"/></g><g class="sp2"><circle cx="225" cy="88" r="34" fill="none" stroke="url(#ga)" stroke-width="12" stroke-dasharray="13.3 13.3"/><circle cx="225" cy="88" r="28" fill="url(#ga)"/><circle cx="225" cy="88" r="10" fill="#fff"/></g><g class="fl"><circle cx="270" cy="188" r="17" fill="url(#gb)"/><rect x="250" y="208" width="40" height="62" rx="20" fill="url(#gb)"/></g></svg>`,
+contact:`<svg class="sc" viewBox="0 0 340 300" aria-hidden="true">${SH}<rect x="24" y="190" width="46" height="80" rx="23" fill="url(#gg)"/><rect x="274" y="84" width="46" height="90" rx="23" fill="url(#ga)"/><g class="fl"><rect x="60" y="48" width="170" height="74" rx="30" fill="url(#gb)"/><path d="M90 120l-16 26 40-22z" fill="url(#gb)"/><circle class="dt" cx="115" cy="85" r="7" fill="#fff"/><circle class="dt" style="animation-delay:.2s" cx="145" cy="85" r="7" fill="#fff"/><circle class="dt" style="animation-delay:.4s" cx="175" cy="85" r="7" fill="#fff"/></g><g class="fl" style="animation-delay:-2s"><rect x="110" y="156" width="170" height="74" rx="30" fill="url(#gn)"/><path d="M250 228l16 26-40-22z" fill="url(#gn)"/><rect x="136" y="180" width="100" height="8" rx="4" fill="#5B7BA8"/><rect x="136" y="198" width="66" height="8" rx="4" fill="#F5A200"/></g></svg>`
+};
+Object.keys(SC).forEach(id=>{const w=document.querySelector('#'+id+' .wrap');if(!w)return;const parts=[w.querySelector(':scope>.lbl'),w.querySelector(':scope>h2'),w.querySelector(':scope>.lead')].filter(Boolean);const sp=document.createElement('div'),l=document.createElement('div'),r=document.createElement('div');sp.className='split';l.className='sp-l';r.className='sp-r';r.innerHTML=SC[id];w.insertBefore(sp,parts[0]);parts.forEach(p=>l.appendChild(p));sp.append(l,r)});
+
+/* animation helpers */
+document.querySelectorAll('.grid,.flow,.pills').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+const hdr=document.querySelector('header'),prog=document.createElement('div');prog.className='prog';hdr.appendChild(prog);
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';hdr.classList.toggle('scrolled',scrollY>10)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,art=document.querySelector('.art'),hero=document.querySelector('.hero');
+if(!calm&&matchMedia('(hover:hover)').matches){hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.transform='translate('+(x*22)+'px,'+(y*16)+'px)'});hero.addEventListener('mouseleave',()=>art.style.transform='')}
+
+/* copy email */
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)});
+
+/* forms: validation + mailto / WhatsApp */
+const formBody=f=>[...new FormData(f).entries()].filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+v).join('\n');
+function validate(f,m){let first=null;f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<8);i.classList.toggle('err',bad);i.setAttribute('aria-invalid',bad);if(bad&&!first)first=i});
+if(first){m.textContent='Please complete the highlighted fields with valid details.';m.classList.add('bad');first.focus();return false}m.classList.remove('bad');return true}
+function mailForm(form,m,subFn,note){form.addEventListener('submit',e=>{e.preventDefault();if(!validate(form,m))return;const d=new FormData(form);m.textContent=note;location.href='mailto:contact@standalonerobotics.in?subject='+encodeURIComponent(subFn(d))+'&body='+encodeURIComponent(formBody(form))});form.addEventListener('input',e=>e.target.classList.remove('err'))}
+mailForm($('apply'),$('msg'),f=>'Application: '+f.get('pos'),'Opening your email app. Please attach your resume before sending.');
+mailForm($('enquiry'),$('cmsg'),f=>'Project enquiry: '+f.get('interest')+' \u2014 '+f.get('name'),'Opening your email app with your project details.');
+$('waSend').onclick=()=>{const f=$('enquiry');if(!validate(f,$('cmsg')))return;$('cmsg').textContent='Opening WhatsApp with your project details.';window.open('https://wa.me/919884299100?text='+encodeURIComponent('Project enquiry:\n'+formBody(f)),'_blank','noopener')};
+</script>
+</body>
+</html>

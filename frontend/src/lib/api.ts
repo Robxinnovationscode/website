@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'sr_access_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -28,7 +29,7 @@ export async function api<T = any>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`/api${path}`, { ...options, headers });
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
@@ -47,7 +48,7 @@ export async function api<T = any>(
 export function downloadUrl(path: string): string {
   const token = getToken();
   const sep = path.includes('?') ? '&' : '?';
-  return `/api${path}${token ? `${sep}token=${encodeURIComponent(token)}` : ''}`;
+  return `${API_BASE}${path}${token ? `${sep}token=${encodeURIComponent(token)}` : ''}`;
 }
 
 export function fmtDate(value?: string | null): string {

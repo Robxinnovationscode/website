@@ -202,8 +202,11 @@ export function LoginPage() {
           )}
         </form>
       </div>
-      <div className="mt-5 text-xs text-slate-300">
-        CIN U28299TN2026PTC197520 &middot; PSG STEP E-Lab, Coimbatore
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
+        <span>CIN U28299TN2026PTC197520 &middot; PSG STEP E-Lab, Coimbatore</span>
+        <a href="/" className="text-sr-amber hover:underline font-semibold">
+          &larr; Back to Public Website
+        </a>
       </div>
     </div>
   );

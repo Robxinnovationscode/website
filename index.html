@@ -5,6 +5,7 @@
 <title>Standalone Robotics Pvt. Ltd. | Engineering Intelligent Robotics</title>
 <meta name="description" content="Standalone Robotics Pvt. Ltd. specializes in Robot-as-a-Service (RaaS), autonomous systems and industrial automation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="sr-api-base" content="">
 <style>
 :root{--blue:#0B66B2;--blue-d:#084E8A;--navy:#0F2747;--amber:#F5A200;--ink:#17233A;--muted:#5A6678;--bg:#fff;--soft:#F2F5F9;--tint:#DCEBF8;--line:#E1E7EF;--r:20px}
 *{box-sizing:border-box}
@@ -78,7 +79,10 @@ nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px 
 nav.open{display:flex}nav a{padding:12px 0}
 .hero{grid-template-columns:1fr}.art{max-width:320px}
 .tech{grid-template-columns:1fr}.tabs{flex-direction:row;flex-wrap:wrap}
-form{grid-template-columns:1fr}.login{display:none}}
+form{grid-template-columns:1fr}.login{margin-top:8px;text-align:center}}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--muted);margin-bottom:18px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.status-pill.ok{border-color:#A7F3D0;background:#ECFDF5;color:#065F46}.status-pill.ok .status-dot{background:#10B981}
 /* ---------- animations ---------- */
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
@@ -149,7 +153,7 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,3
 <a class="skip" href="#about">Skip to content</a>
 <header><div class="bar">
 <a class="logo" href="#home" id="logo" aria-label="Standalone Robotics Pvt Ltd"><span id="logoTxt">STANDALONE ROBOTICS</span></a>
-<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#technology">Technology</a><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#careers">Careers</a><a href="#contact">Contact</a><a class="btn p login" id="portalLoginLink" href="/login" style="padding:8px 18px;font-size:13px;color:#fff;border-bottom:1.5px solid var(--blue)">Portal Login</a></nav>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#technology">Technology</a><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#portals">Portals</a><a href="#careers">Careers</a><a href="#contact">Contact</a><a class="btn p login" id="portalLoginLink" href="/login" style="padding:8px 18px;font-size:13px;color:#fff;border-bottom:1.5px solid var(--blue)">Portal Login</a></nav>
 <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -218,6 +222,20 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,3
 <p class="lead">Project case studies and client material are published only with permission. None are listed yet.</p>
 </div></div></section>
 
+<section class="s" id="portals"><div class="wrap rv">
+<div class="lbl">Digital Ecosystem</div><h2>Connected portals &amp; workspace.</h2>
+<p class="lead">Access the integrated Standalone Robotics business platform for leadership, engineering teams, interns, mentors, clients, and recruitment tracking.</p>
+<div class="status-pill" id="apiStatus"><span class="status-dot"></span><span id="apiStatusText">Checking platform API connection...</span></div>
+<div class="grid" id="portalGrid">
+<div class="card"><span class="num">MODULE 01</span><h3>CEO / Admin Portal</h3><p>Company overview, employee directory, project approvals, CRM, Drive &amp; 26-sheet Excel sync.</p><div class="btns" style="margin-top:16px"><a class="btn p portal-link" data-route="/admin" href="/admin">Open Admin</a></div></div>
+<div class="card"><span class="num">MODULE 02</span><h3>Employee CRM</h3><p>Assigned projects, 8-phase lifecycle, task delegation, versioned submissions, and daily reports.</p><div class="btns" style="margin-top:16px"><a class="btn p portal-link" data-route="/employee" href="/employee">Open Workspace</a></div></div>
+<div class="card"><span class="num">MODULE 05 &amp; 07</span><h3>Intern &amp; Mentor Portals</h3><p>Internship batches, team joining codes, mentor reviews, progress tracking, and certificates.</p><div class="btns" style="margin-top:16px"><a class="btn g portal-link" data-route="/intern" href="/intern">Intern Portal</a><a class="btn g portal-link" data-route="/mentor" href="/mentor">Mentor Portal</a></div></div>
+<div class="card"><span class="num">MODULE 08</span><h3>Client Portal</h3><p>Invitation-secured project visibility, approved milestone updates, deliverables, and feedback.</p><div class="btns" style="margin-top:16px"><a class="btn g portal-link" data-route="/client" href="/client">Client Login</a></div></div>
+<div class="card"><span class="num">MODULE 06</span><h3>Recruitment Tracker</h3><p>Submit your application below and track your live interview and selection status anytime.</p><div class="btns" style="margin-top:16px"><a class="btn g portal-link" data-route="/careers/application-status" href="/careers/application-status">Track Application</a></div></div>
+<div class="card"><span class="num">MODULE 10 &amp; 14</span><h3>Worktime &amp; Team Chat</h3><p>Project-linked work sessions, daily work reports, and company/project workspace channels.</p><div class="btns" style="margin-top:16px"><a class="btn g portal-link" data-route="/worktime" href="/worktime">Worktime</a><a class="btn g portal-link" data-route="/workspace" href="/workspace">Workspace</a></div></div>
+</div>
+</div></section>
+
 <section class="s band" id="careers"><div class="wrap rv">
 <div class="lbl">Careers</div><h2>Build intelligent machines with us.</h2>
 <p class="lead">Engineering roles, robotics, mechanical design, embedded systems, AI/ML and software internships, and research opportunities.</p>
@@ -252,17 +270,20 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,3
 
 <footer><div class="wrap">
 <div><span id="logoFt" style="color:#fff;font-weight:700;letter-spacing:.12em">STANDALONE ROBOTICS</span><h4 style="margin-top:18px">Standalone Robotics Private Limited</h4>CIN U28299TN2026PTC197520<br>standalonerobotics.in</div>
-<div><h4>Contact</h4><a href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">contact@standalonerobotics.in</a></div>
+<div><h4>Contact</h4><a href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">contact@standalonerobotics.in</a><br><a href="mailto:standalonerobotics@gmail.com?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">standalonerobotics@gmail.com</a><br><a href="https://wa.me/919884299100?text=Hello%20Standalone%20Robotics%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">WhatsApp: +91 98842 99100</a></div>
 <div><h4>&copy; 2026</h4>Engineering Intelligent Machines. Automating Real-World Operations.</div>
 </div></footer>
 <button class="top" id="top" aria-label="Back to top">&#8593;</button>
 
 <script>
-/* Paste your original logo here (data URI or file path, e.g. "logo.png"). Empty = text wordmark. */
-const LOGO="";
+/* Company logo file in root (falls back to text wordmark if unavailable). */
+const LOGO="Standalone Robotics Pvt Ltd - Logo.jpg";
 document.documentElement.classList.add('js');
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
-if(LOGO){document.getElementById('logoTxt').outerHTML='<img src="'+LOGO+'" alt="Standalone Robotics Pvt Ltd">';document.getElementById('logoFt').outerHTML='<img src="'+LOGO+'" alt="Standalone Robotics Pvt Ltd">'}
+if(LOGO){
+  document.getElementById('logoTxt').outerHTML='<img src="'+LOGO+'" alt="Standalone Robotics Pvt Ltd" onerror="this.outerHTML=\'<span>STANDALONE ROBOTICS</span>\'">';
+  document.getElementById('logoFt').outerHTML='<img src="'+LOGO+'" alt="Standalone Robotics Pvt Ltd" onerror="this.outerHTML=\'<span>STANDALONE ROBOTICS</span>\'">';
+}
 const $=id=>document.getElementById(id);
 const T={"Robotics software":["ROS 2","Nav2","Mapping","SLAM","Localisation","Motion planning"],"Embedded systems":["ESP32","ESP8266","STM32","Raspberry Pi","Custom PCBs"],"Industrial control":["PLC","HMI","SCADA","VFD","Relays","Industrial sensors"],"Perception":["LiDAR","Depth cameras","Computer vision","Object detection","Sensor fusion"],"Connectivity":["MQTT","HTTP APIs","Wi-Fi","Bluetooth","LoRa","Cloud platforms"],"Mechanical engineering":["3D CAD","Mechanical assemblies","Actuator systems","Enclosures","Rapid prototyping"]};
 const tabs=$('tabs');
@@ -318,17 +339,24 @@ if(!calm&&matchMedia('(hover:hover)').matches){hero.addEventListener('mousemove'
 /* copy email */
 document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)});
 
-/* forms: validation + mailto / WhatsApp */
+/* forms: validation + API integration with mailto / WhatsApp fallback */
 const formBody=f=>[...new FormData(f).entries()].filter(([,v])=>String(v).trim()).map(([k,v])=>k+': '+v).join('\n');
 function validate(f,m){let first=null;f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<8);i.classList.toggle('err',bad);i.setAttribute('aria-invalid',bad);if(bad&&!first)first=i});
 if(first){m.textContent='Please complete the highlighted fields with valid details.';m.classList.add('bad');first.focus();return false}m.classList.remove('bad');return true}
-function mailForm(form,m,subFn,note){form.addEventListener('submit',e=>{e.preventDefault();if(!validate(form,m))return;const d=new FormData(form);m.textContent=note;location.href='mailto:contact@standalonerobotics.in?subject='+encodeURIComponent(subFn(d))+'&body='+encodeURIComponent(formBody(form))});form.addEventListener('input',e=>e.target.classList.remove('err'))}
 /* Environment-aware API & Portal URLs (local dev vs production domain) */
+const SR_META_API=(document.querySelector('meta[name="sr-api-base"]')||{}).content||'';
 const SR_IS_LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.protocol==='file:';
-const SR_API_BASE=SR_IS_LOCAL?'http://localhost:4000/api':'/api';
+const SR_API_BASE=(window.SR_API_BASE||SR_META_API||(SR_IS_LOCAL?'http://localhost:4000/api':'/api')).replace(/\/$/,'');
 const SR_PORTAL_BASE=SR_IS_LOCAL?'http://localhost:5173':'';
 if($('portalLoginLink'))$('portalLoginLink').href=SR_PORTAL_BASE+'/login';
 if($('trackAppLink'))$('trackAppLink').href=SR_PORTAL_BASE+'/careers/application-status';
+document.querySelectorAll('.portal-link').forEach(a=>{a.href=SR_PORTAL_BASE+a.dataset.route});
+fetch(SR_API_BASE+'/health').then(r=>r.ok?r.json():null).then(h=>{
+  const pill=$('apiStatus'),txt=$('apiStatusText');
+  if(!pill||!txt)return;
+  if(h&&h.status==='ok'){pill.classList.add('ok');txt.textContent='Connected to Live Platform API ('+SR_API_BASE+')';}
+  else{txt.textContent='Static mode — forms fall back to Email & WhatsApp when backend API is offline';}
+}).catch(()=>{const txt=$('apiStatusText');if(txt)txt.textContent='Static mode — forms fall back to Email & WhatsApp when backend API is offline';});
 
 /* Careers application form -> real backend API with resume upload + mailto fallback */
 $('apply').addEventListener('submit',async e=>{

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/login", "destination": "/portal.html" },
+    { "source": "/admin", "destination": "/portal.html" },
+    { "source": "/admin/:path*", "destination": "/portal.html" },
+    { "source": "/employee", "destination": "/portal.html" },
+    { "source": "/employee/:path*", "destination": "/portal.html" },
+    { "source": "/mentor", "destination": "/portal.html" },
+    { "source": "/mentor/:path*", "destination": "/portal.html" },
+    { "source": "/intern", "destination": "/portal.html" },
+    { "source": "/intern/:path*", "destination": "/portal.html" },
+    { "source": "/client", "destination": "/portal.html" },
+    { "source": "/client/:path*", "destination": "/portal.html" },
+    { "source": "/projects", "destination": "/portal.html" },
+    { "source": "/projects/:path*", "destination": "/portal.html" },
+    { "source": "/tasks", "destination": "/portal.html" },
+    { "source": "/tasks/:path*", "destination": "/portal.html" },
+    { "source": "/worktime", "destination": "/portal.html" },
+    { "source": "/workspace", "destination": "/portal.html" },
+    { "source": "/careers/:path*", "destination": "/portal.html" }
+  ]
+}

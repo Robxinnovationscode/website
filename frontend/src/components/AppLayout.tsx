@@ -246,6 +246,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3 relative">
+            <a
+              href="/"
+              className="text-xs font-semibold text-sr-blue hover:underline hidden sm:inline"
+            >
+              Public Website
+            </a>
             <button
               onClick={() => setNotifOpen((o) => !o)}
               className="relative p-2 rounded-xl border border-sr-line bg-white hover:bg-sr-soft text-sr-navy"

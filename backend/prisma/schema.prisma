@@ -1,0 +1,621 @@
+// Standalone Robotics Pvt. Ltd. — Central Relational Schema
+// Local dev uses SQLite (`file:./dev.db`). For production PostgreSQL:
+// 1. Change provider below from "sqlite" to "postgresql"
+// 2. Set DATABASE_URL to your PostgreSQL connection string in .env
+// 3. Run `npx prisma db push` (or `npx prisma migrate deploy`)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  fullName      String
+  accountType   String    @default("EMPLOYEE") // CEO | DIRECTOR | EMPLOYEE | MENTOR | INTERN | CLIENT | APPLICANT
+  accountStatus String    @default("ACTIVE")   // ACTIVE | SUSPENDED | PENDING | DEACTIVATED
+  emailVerified Boolean   @default(false)
+  lastLoginAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  employeeProfile   EmployeeProfile?
+  userRoles         UserRole[]
+  projectMembers    ProjectMember[]
+  managedProjects   Project[]         @relation("ProjectManager")
+  ledProjects       Project[]         @relation("ProjectLeader")
+  createdProjects   Project[]         @relation("ProjectCreator")
+  ownedStages       ProjectStage[]    @relation("StageOwner")
+  createdTasks      Task[]            @relation("TaskCreator")
+  assignedByTasks   Task[]            @relation("TaskAssigner")
+  reviewedTasks     Task[]            @relation("TaskReviewer")
+  taskAssignments   TaskAssignee[]
+  taskComments      TaskComment[]
+  submissions       Submission[]      @relation("SubmissionAuthor")
+  reviewedSubs      Submission[]      @relation("SubmissionReviewer")
+  uploadedDocuments Document[]
+  notifications     Notification[]
+  activityLogs      ActivityLog[]
+  auditLogs         AuditLog[]
+  assignedEnquiries Enquiry[]         @relation("EnquiryAssignee")
+
+  dailyReports        DailyReport[]
+  internTeamMembers   TeamMember[]
+  mentorAssignments   MentorAssignment[]
+  clientAccount       Client?            @relation("ClientUser")
+  approvedUpdates     ProjectUpdate[]    @relation("UpdateApprover")
+  authoredUpdates     ProjectUpdate[]    @relation("UpdateAuthor")
+  clientFeedbacks     ClientFeedback[]
+  workSessions        WorkSession[]
+  workspaceMessages   WorkspaceMessage[]
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  name        String           @unique // CEO, CTO, COO, HR, PROJECT_MANAGER, PROJECT_LEADER, EMPLOYEE, MENTOR, INTERN, CLIENT, APPLICANT
+  description String           @default("")
+  isSystem    Boolean          @default(true)
+  userRoles   UserRole[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+}
+
+model Permission {
+  id              String           @id @default(uuid())
+  code            String           @unique // e.g. project.create, employee.manage, task.delegate
+  description     String           @default("")
+  rolePermissions RolePermission[]
+}
+
+model RolePermission {
+  id           String     @id @default(uuid())
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+}
+
+model UserRole {
+  id         String   @id @default(uuid())
+  userId     String
+  roleId     String
+  assignedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+}
+
+model Department {
+  id          String            @id @default(uuid())
+  name        String            @unique
+  code        String            @unique
+  description String            @default("")
+  employees   EmployeeProfile[]
+  createdAt   DateTime          @default(now())
+}
+
+model EmployeeProfile {
+  id                 String            @id @default(uuid())
+  userId             String            @unique
+  employeeCode       String            @unique // e.g. SR-EMP-001
+  designation        String
+  departmentId       String?
+  phone              String            @default("")
+  reportingManagerId String?
+  joinDate           DateTime          @default(now())
+  status             String            @default("ACTIVE") // ACTIVE | ON_LEAVE | INACTIVE
+  bio                String            @default("")
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department       Department?       @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  reportingManager EmployeeProfile?  @relation("ManagerReports", fields: [reportingManagerId], references: [id], onDelete: SetNull)
+  directReports    EmployeeProfile[] @relation("ManagerReports")
+}
+
+model Project {
+  id              String    @id @default(uuid())
+  projectCode     String    @unique // e.g. SR-PRJ-2026-001
+  title           String
+  category        String    @default("Robotics & Automation")
+  description     String    @default("")
+  objectives      String    @default("")
+  priority        String    @default("MEDIUM")    // LOW | MEDIUM | HIGH | URGENT
+  status          String    @default("PLANNED")   // PLANNED | IN_PROGRESS | ON_HOLD | COMPLETED | ARCHIVED
+  visibility      String    @default("INTERNAL")  // INTERNAL | CLIENT_VISIBLE | PUBLIC_CANDIDATE
+  clientName      String    @default("")
+  progressPercent Float     @default(0)
+  startDate       DateTime?
+  targetDate      DateTime?
+  createdById     String
+  managerId       String?
+  leaderId        String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  createdBy    User            @relation("ProjectCreator", fields: [createdById], references: [id])
+  manager      User?           @relation("ProjectManager", fields: [managerId], references: [id], onDelete: SetNull)
+  leader       User?           @relation("ProjectLeader", fields: [leaderId], references: [id], onDelete: SetNull)
+  members      ProjectMember[]
+  stages       ProjectStage[]
+  tasks        Task[]
+  documents    Document[]
+  activityLogs ActivityLog[]
+}
+
+model ProjectMember {
+  id          String   @id @default(uuid())
+  projectId   String
+  userId      String
+  projectRole String   @default("MEMBER") // PROJECT_MANAGER | PROJECT_LEADER | MEMBER | REVIEWER
+  canDelegate Boolean  @default(false)
+  canReview   Boolean  @default(false)
+  joinedAt    DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+}
+
+model ProjectStage {
+  id          String    @id @default(uuid())
+  projectId   String
+  stageOrder  Int
+  name        String    // Matches the 8 engineering lifecycle phases from index.html
+  description String    @default("")
+  status      String    @default("NOT_STARTED") // NOT_STARTED | IN_PROGRESS | REVIEW | COMPLETED
+  ownerId     String?
+  startDate   DateTime?
+  targetDate  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  owner   User?   @relation("StageOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  tasks   Task[]
+
+  @@unique([projectId, stageOrder])
+}
+
+model Task {
+  id           String    @id @default(uuid())
+  taskCode     String    @unique // e.g. SR-TSK-0001
+  projectId    String
+  stageId      String?
+  parentTaskId String?
+  title        String
+  description  String    @default("")
+  priority     String    @default("MEDIUM")   // LOW | MEDIUM | HIGH | URGENT
+  status       String    @default("ASSIGNED") // NOT_STARTED | ASSIGNED | IN_PROGRESS | ON_HOLD | SUBMITTED_FOR_REVIEW | REVISION_REQUIRED | APPROVED | COMPLETED | CANCELLED
+  weight       Float     @default(1)
+  startDate    DateTime?
+  deadline     DateTime?
+  createdById  String
+  assignedById String
+  reviewerId   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  project     Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  stage       ProjectStage?  @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  parentTask  Task?          @relation("TaskSubtasks", fields: [parentTaskId], references: [id], onDelete: SetNull)
+  subtasks    Task[]         @relation("TaskSubtasks")
+  createdBy   User           @relation("TaskCreator", fields: [createdById], references: [id])
+  assignedBy  User           @relation("TaskAssigner", fields: [assignedById], references: [id])
+  reviewer    User?          @relation("TaskReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  assignees   TaskAssignee[]
+  comments    TaskComment[]
+  submissions Submission[]
+  documents   Document[]
+}
+
+model TaskAssignee {
+  id         String   @id @default(uuid())
+  taskId     String
+  userId     String
+  assignedAt DateTime @default(now())
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, userId])
+}
+
+model TaskComment {
+  id        String   @id @default(uuid())
+  taskId    String
+  authorId  String
+  body      String
+  linkUrl   String   @default("")
+  createdAt DateTime @default(now())
+
+  task   Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}
+
+model Submission {
+  id            String    @id @default(uuid())
+  taskId        String
+  submittedById String
+  versionNumber Int
+  notes         String    @default("")
+  githubUrl     String    @default("")
+  demoUrl       String    @default("")
+  driveLink     String    @default("")
+  status        String    @default("SUBMITTED") // SUBMITTED | REVISION_REQUIRED | APPROVED
+  reviewerId    String?
+  feedback      String    @default("")
+  reviewedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  task        Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  submittedBy User             @relation("SubmissionAuthor", fields: [submittedById], references: [id])
+  reviewer    User?            @relation("SubmissionReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  files       SubmissionFile[]
+
+  @@unique([taskId, versionNumber])
+}
+
+model SubmissionFile {
+  id           String   @id @default(uuid())
+  submissionId String
+  documentId   String
+  createdAt    DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  document   Document   @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, documentId])
+}
+
+model Document {
+  id           String   @id @default(uuid())
+  docCode      String   @unique // e.g. SR-DOC-0001
+  originalName String
+  storedName   String
+  storagePath  String   // Relative path inside drive/ root
+  category     String   @default("PROJECT") // COMPANY | EMPLOYEE | PROJECT | SUBMISSION | REPORT_WORD | DATABASE_EXCEL | INTERNSHIP | CLIENT | ENQUIRY
+  mimeType     String   @default("application/octet-stream")
+  sizeBytes    Int      @default(0)
+  version      Int      @default(1)
+  accessScope  String   @default("PROJECT_MEMBERS") // ADMIN_ONLY | INTERNAL | PROJECT_MEMBERS | CLIENT_VISIBLE | PUBLIC
+  projectId    String?
+  taskId       String?
+  uploadedById String?
+  description  String   @default("")
+  createdAt    DateTime @default(now())
+
+  project         Project?         @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  task            Task?            @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  uploadedBy      User?            @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  submissionFiles SubmissionFile[]
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  eventType String   // TASK_ASSIGNED | TASK_SUBMITTED | TASK_APPROVED | TASK_REVISION | PROJECT_CREATED | ACCOUNT_CREATED | ENQUIRY_RECEIVED
+  title     String
+  message   String
+  linkPath  String   @default("")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmailLog {
+  id           String   @id @default(uuid())
+  eventType    String
+  recipient    String
+  cc           String   @default("")
+  subject      String
+  bodyPreview  String   @default("")
+  status       String   @default("LOGGED") // QUEUED | SENT | LOGGED | FAILED
+  errorMessage String   @default("")
+  retryCount   Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model ActivityLog {
+  id          String   @id @default(uuid())
+  projectId   String?
+  actorId     String?
+  entityType  String   // PROJECT | TASK | SUBMISSION | EMPLOYEE | DOCUMENT | ENQUIRY | AUTH
+  entityId    String
+  action      String
+  description String
+  createdAt   DateTime @default(now())
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  actor   User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  actorEmail String   @default("")
+  action     String
+  targetType String
+  targetId   String   @default("")
+  metadata   String   @default("{}") // JSON string
+  ipAddress  String   @default("")
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}
+
+model Enquiry {
+  id           String   @id @default(uuid())
+  enquiryCode  String   @unique // e.g. SR-ENQ-0001
+  name         String
+  email        String
+  phone        String
+  company      String   @default("")
+  interest     String   @default("General enquiry")
+  timeline     String   @default("")
+  details      String
+  status       String   @default("NEW") // NEW | ASSIGNED | CONTACTED | DISCUSSION | PROPOSAL_SENT | ACCEPTED | REJECTED | PROJECT_CREATED
+  priority     String   @default("MEDIUM")
+  assignedToId String?
+  remarks      String   @default("")
+  source       String   @default("PUBLIC_WEBSITE")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  assignedTo User? @relation("EnquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+}
+
+// ---------- MODULE 02F: DAILY WORK REPORTS ----------
+model DailyReport {
+  id            String   @id @default(uuid())
+  userId        String
+  projectId     String?
+  taskId        String?
+  reportDate    String   // YYYY-MM-DD
+  completedWork String
+  progressNotes String   @default("")
+  blockers      String   @default("")
+  pendingWork   String   @default("")
+  plannedNext   String   @default("")
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------- MODULE 05 & 07: INTERNSHIPS & MENTOR PORTAL ----------
+model InternshipBatch {
+  id          String    @id @default(uuid())
+  batchCode   String    @unique // e.g. SR-BATCH-2026-DEC
+  title       String
+  description String    @default("")
+  positions   String    @default("")
+  capacity    Int       @default(20)
+  status      String    @default("ACTIVE") // UPCOMING | ACTIVE | COMPLETED | ARCHIVED
+  startDate   DateTime
+  endDate     DateTime
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  teams InternshipTeam[]
+}
+
+model InternshipTeam {
+  id          String   @id @default(uuid())
+  batchId     String
+  teamCode    String   @unique // e.g. SR-TEAM-001
+  name        String
+  projectId   String?  // Links to shared Project infrastructure
+  description String   @default("")
+  createdAt   DateTime @default(now())
+
+  batch   InternshipBatch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  members TeamMember[]
+  mentors MentorAssignment[]
+  invites TeamInvite[]
+}
+
+model TeamMember {
+  id               String    @id @default(uuid())
+  teamId           String
+  userId           String
+  completionStatus String    @default("IN_TRAINING") // IN_TRAINING | RECOMMENDED | COMPLETED
+  certificateStatus String   @default("PENDING")     // PENDING | ISSUED
+  certificatePath  String    @default("")
+  mentorAssessment String    @default("")
+  joinedAt         DateTime  @default(now())
+
+  team InternshipTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+}
+
+model MentorAssignment {
+  id         String   @id @default(uuid())
+  teamId     String
+  mentorId   String
+  assignedAt DateTime @default(now())
+
+  team   InternshipTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  mentor User           @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, mentorId])
+}
+
+model TeamInvite {
+  id         String    @id @default(uuid())
+  teamId     String
+  code       String    @unique // e.g. SR-XXXX-XXXX
+  maxUses    Int       @default(10)
+  usedCount  Int       @default(0)
+  expiresAt  DateTime?
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+
+  team InternshipTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+// ---------- MODULE 06: RECRUITMENT & APPLICATIONS ----------
+model Application {
+  id              String    @id @default(uuid())
+  applicationCode String    @unique // e.g. SR-APP-0001
+  fullName        String
+  email           String
+  phone           String
+  college         String    @default("")
+  department      String    @default("")
+  academicYear    String    @default("")
+  position        String
+  skills          String    @default("")
+  experience      String    @default("")
+  portfolioUrl    String    @default("")
+  availability    String    @default("")
+  additionalInfo  String    @default("")
+  resumeDocId     String?
+  status          String    @default("SUBMITTED") // SUBMITTED | UNDER_REVIEW | SHORTLISTED | INTERVIEW_SCHEDULED | SELECTED | REJECTED | ON_HOLD | JOINED
+  interviewAt     DateTime?
+  hrNotes         String    @default("")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// ---------- MODULE 08: CLIENT PORTAL ----------
+model Client {
+  id           String   @id @default(uuid())
+  clientCode   String   @unique // e.g. SR-CLI-001
+  userId       String?  @unique
+  contactName  String
+  companyName  String
+  email        String   @unique
+  phone        String   @default("")
+  orgDetails   String   @default("")
+  enquiryId    String?
+  status       String   @default("ACTIVE") // ACTIVE | INACTIVE
+  createdAt    DateTime @default(now())
+
+  user     User?           @relation("ClientUser", fields: [userId], references: [id], onDelete: SetNull)
+  projects ClientProject[]
+  invites  ClientInvite[]
+}
+
+model ClientProject {
+  id          String   @id @default(uuid())
+  clientId    String
+  projectId   String
+  scope       String   @default("")
+  showTeam    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  client  Client          @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  updates ProjectUpdate[]
+
+  @@unique([clientId, projectId])
+}
+
+model ClientInvite {
+  id         String    @id @default(uuid())
+  clientId   String
+  projectId  String
+  code       String    @unique // e.g. SR-CLI-XXXX
+  maxUses    Int       @default(1)
+  usedCount  Int       @default(0)
+  expiresAt  DateTime?
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+}
+
+model ProjectUpdate {
+  id              String    @id @default(uuid())
+  clientProjectId String
+  projectId       String
+  title           String
+  summary         String
+  milestoneName   String    @default("")
+  status          String    @default("PENDING_APPROVAL") // PENDING_APPROVAL | APPROVED | REJECTED
+  authorId        String
+  approvedById    String?
+  approvedAt      DateTime?
+  createdAt       DateTime  @default(now())
+
+  clientProject ClientProject    @relation(fields: [clientProjectId], references: [id], onDelete: Cascade)
+  author        User             @relation("UpdateAuthor", fields: [authorId], references: [id])
+  approvedBy    User?            @relation("UpdateApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  feedbacks     ClientFeedback[]
+}
+
+model ClientFeedback {
+  id              String   @id @default(uuid())
+  projectUpdateId String?
+  projectId       String
+  authorId        String
+  message         String
+  rating          Int?
+  createdAt       DateTime @default(now())
+
+  projectUpdate ProjectUpdate? @relation(fields: [projectUpdateId], references: [id], onDelete: SetNull)
+  author        User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}
+
+// ---------- MODULE 10: EMPLOYEE WORK-TIME MANAGEMENT ----------
+model WorkSession {
+  id            String    @id @default(uuid())
+  userId        String
+  projectId     String?
+  taskId        String?
+  notes         String    @default("")
+  status        String    @default("ACTIVE") // ACTIVE | PAUSED | COMPLETED
+  startedAt     DateTime  @default(now())
+  endedAt       DateTime?
+  pausedSeconds Int       @default(0)
+  totalSeconds  Int       @default(0)
+
+  user   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  breaks WorkSessionBreak[]
+}
+
+model WorkSessionBreak {
+  id        String    @id @default(uuid())
+  sessionId String
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+
+  session WorkSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+// ---------- MODULE 12: WEBSITE CMS ----------
+model WebsiteContent {
+  id          String   @id @default(uuid())
+  sectionKey  String   @unique // hero | about | leadership | products | solutions | industries | careers | contact | case_studies
+  title       String
+  payloadJson String   // JSON string for structured section content
+  updatedBy   String   @default("")
+  updatedAt   DateTime @updatedAt
+}
+
+// ---------- MODULE 14: INTERNAL WORKSPACE COMMUNICATION ----------
+model WorkspaceMessage {
+  id        String   @id @default(uuid())
+  channel   String   @default("COMPANY") // COMPANY | PROJECT:<id> | INTERNSHIP:<id>
+  projectId String?
+  authorId  String
+  body      String
+  linkUrl   String   @default("")
+  isPinned  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}

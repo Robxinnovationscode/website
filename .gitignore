@@ -1,0 +1,12 @@
+node_modules/
+dist/
+backend/dist/
+frontend/dist/
+backend/.env
+frontend/.env
+backend/prisma/*.db
+backend/prisma/*.db-journal
+drive/Database/*.tmp
+*.log
+.DS_Store
+Thumbs.db

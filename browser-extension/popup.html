@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 320px; margin: 0; font-family: Inter, Segoe UI, sans-serif; background: #F2F5F9; color: #17233A; }
+    header { background: #0F2747; color: #fff; padding: 14px 16px; }
+    header .sub { font-size: 10px; letter-spacing: 0.16em; color: #F5A200; font-weight: 700; text-transform: uppercase; }
+    header h1 { font-size: 15px; margin: 4px 0 0; }
+    .box { padding: 14px 16px; }
+    input, select, button { width: 100%; box-sizing: border-box; font: inherit; border-radius: 10px; }
+    input, select { padding: 8px 10px; border: 1px solid #E1E7EF; margin-bottom: 8px; font-size: 12px; background: #fff; }
+    button { padding: 9px 12px; border: 0; background: #0B66B2; color: #fff; font-weight: 600; font-size: 12px; cursor: pointer; margin-top: 4px; }
+    button.sec { background: #fff; color: #0F2747; border: 1px solid #E1E7EF; }
+    button.danger { background: #C0392B; }
+    .cats { margin-top: 12px; background: #fff; border: 1px solid #E1E7EF; border-radius: 10px; padding: 10px; font-size: 11px; }
+    .row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #F2F5F9; }
+    .privacy { font-size: 10px; color: #5A6678; margin-top: 10px; line-height: 1.4; }
+    .msg { font-size: 11px; color: #0B66B2; margin-top: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="sub">Standalone Robotics</div>
+    <h1>Worktime Tracker</h1>
+  </header>
+  <div class="box">
+    <div id="loginBox">
+      <input id="apiBase" value="http://localhost:4000/api" placeholder="API URL" />
+      <input id="email" type="email" placeholder="Company email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="loginBtn">Sign In</button>
+    </div>
+
+    <div id="workBox" style="display:none">
+      <div id="who" style="font-size:12px;font-weight:700;margin-bottom:8px"></div>
+      <button id="startBtn">Start Work Session</button>
+      <button id="endBtn" class="danger" style="display:none">End Work Session</button>
+      <button id="logoutBtn" class="sec">Sign Out</button>
+      <div class="cats" id="cats">No category time recorded yet.</div>
+    </div>
+
+    <div class="msg" id="msg"></div>
+    <div class="privacy">
+      Privacy notice: Records only active work-session domain categories (no keystrokes, passwords, page text, or incognito tabs).
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

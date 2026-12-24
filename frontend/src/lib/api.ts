@@ -32,6 +32,12 @@ export async function api<T = any>(
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
+    const ct = res.headers.get('content-type') || '';
+    if (res.status === 404 && !ct.includes('application/json')) {
+      throw new Error(
+        'Backend API is not connected on this domain yet (404). Deploy backend/ and set VITE_API_URL in Vercel, or run locally.',
+      );
+    }
     try {
       const data = await res.json();
       message = Array.isArray(data.message)

@@ -153,7 +153,7 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,3
 <a class="skip" href="#about">Skip to content</a>
 <header><div class="bar">
 <a class="logo" href="#home" id="logo" aria-label="Standalone Robotics Pvt Ltd"><span id="logoTxt">STANDALONE ROBOTICS</span></a>
-<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#technology">Technology</a><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#careers">Careers</a><a href="#contact">Contact</a><a class="btn p login" id="portalLoginLink" href="/login" style="padding:8px 18px;font-size:13px;color:#fff;border-bottom:1.5px solid var(--blue)">Portal Login</a></nav>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#technology">Technology</a><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#careers">Careers</a><a href="#contact">Contact</a><a class="btn g enquiry-link" href="/enquiry" style="padding:8px 18px;font-size:13px;border-bottom:1.5px solid var(--blue)">Enquiry</a><a class="btn p login" id="portalLoginLink" href="/login" style="padding:8px 18px;font-size:13px;color:#fff;border-bottom:1.5px solid var(--blue)">Portal Login</a></nav>
 <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -163,7 +163,7 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,3
 <div class="eyebrow">Robot-as-a-Service · Autonomous Systems · Industrial Automation</div>
 <h1>Engineering intelligent robotics. <em>Automating the real world.</em></h1>
 <p>From autonomous systems to intelligent industrial automation, we engineer technologies that transform how businesses operate.</p>
-<div class="btns"><a class="btn p" href="#technology">Explore Our Technology</a><a class="btn g" href="#contact">Discuss Your Project</a></div>
+<div class="btns"><a class="btn p" href="#technology">Explore Our Technology</a><a class="btn g enquiry-link" href="/enquiry">Project Enquiry</a></div>
 </div>
 <svg class="art" viewBox="0 0 400 380" role="img" aria-label="Illustration of stacked automation modules">
 <defs>
@@ -248,20 +248,13 @@ header{transition:box-shadow .3s}header.scrolled{box-shadow:0 8px 26px rgba(15,3
 </form></div></section>
 
 <section class="s" id="contact"><div class="wrap rv">
-<div class="lbl">Contact</div><h2>Discuss your project.</h2>
+<div class="lbl">Contact</div><h2>Get in touch.</h2>
 <div class="grid">
-<div class="card"><h3>Email &amp; phone</h3><p><a href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">contact@standalonerobotics.in</a><button class="copy" type="button" data-copy="contact@standalonerobotics.in">Copy</button></p></div>
+<div class="card"><h3>Email &amp; WhatsApp</h3><p><a href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry" style="text-decoration:underline;text-underline-offset:3px">contact@standalonerobotics.in</a><button class="copy" type="button" data-copy="contact@standalonerobotics.in">Copy</button><br><a href="https://wa.me/919884299100?text=Hello%20Standalone%20Robotics%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">WhatsApp: +91 98842 99100</a></p></div>
 <div class="card"><h3>Registered office</h3><p>No. 39, C.N. Krishnasamy Road, Chepauk, Chennai, Tamil Nadu 600005</p></div>
 <div class="card"><h3>Working office</h3><p>PSG STEP E-Lab, E-Block, 3rd Floor, PSG College of Technology, Avinashi Road, Peelamedu, Coimbatore 641004</p></div>
 </div>
-<form id="enquiry" novalidate>
-<div><label for="c1">Full name</label><input id="c1" name="name" autocomplete="name" required></div><div><label for="c2">Email</label><input id="c2" type="email" name="email" autocomplete="email" required></div>
-<div><label for="c3">Phone</label><input id="c3" type="tel" name="phone" autocomplete="tel" required></div><div><label for="c4">Company / organisation</label><input id="c4" name="company" autocomplete="organization"></div>
-<div><label for="c5">Area of interest</label><select id="c5" name="interest"><option>Robot-as-a-Service (RaaS)</option><option>Autonomous Mobile Robots (AMR)</option><option>Warehouse &amp; material handling</option><option>Industrial automation</option><option>Machine vision / AI</option><option>Embedded / custom robotics</option><option>General enquiry</option></select></div>
-<div><label for="c6">Project timeline</label><input id="c6" name="timeline"></div>
-<div class="f"><label for="c7">Project details</label><textarea id="c7" name="details" rows="3" required></textarea></div>
-<div class="f btns" style="margin-top:0"><button class="btn p" type="submit">Send enquiry via email</button><button class="btn g" type="button" id="waSend">Send via WhatsApp</button><a class="btn g" href="mailto:contact@standalonerobotics.in?subject=Project%20enquiry">Email directly</a><a class="btn g" href="https://wa.me/919884299100?text=Hello%20Standalone%20Robotics%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp directly</a></div><div class="msg" id="cmsg" role="status"></div>
-</form>
+<div class="btns" style="margin-top:28px"><a class="btn p enquiry-link" href="/enquiry">Submit a Project Enquiry &rarr;</a></div>
 </div></section>
 </main>
 
@@ -305,7 +298,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 /* scroll reveal, active nav, back-to-top */
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const links=[...nav.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const links=[...nav.querySelectorAll('a[href^="#"]')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(s=>s&&spy.observe(s));
 const toTop=$('top');addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{passive:true});
@@ -348,7 +341,8 @@ const SR_PORTAL_BASE=SR_IS_LOCAL?'http://localhost:5173':'';
 if($('portalLoginLink'))$('portalLoginLink').href=SR_PORTAL_BASE+'/login';
 if($('trackAppLink'))$('trackAppLink').href=SR_PORTAL_BASE+'/careers/application-status';
 document.querySelectorAll('.portal-link').forEach(a=>{a.href=SR_PORTAL_BASE+a.dataset.route});
-const SR_PATH_MAP={'/about':'#about','/technology':'#technology','/products':'#products','/solutions':'#solutions','/industries':'#industries','/projects':'#projects','/careers':'#careers','/careers/apply':'#apply','/enquiry':'#enquiry','/contact':'#contact'};
+if(location.protocol==='file:')document.querySelectorAll('.enquiry-link').forEach(a=>{a.href='enquiry.html'});
+const SR_PATH_MAP={'/about':'#about','/technology':'#technology','/products':'#products','/solutions':'#solutions','/industries':'#industries','/projects':'#projects','/careers':'#careers','/careers/apply':'#apply','/contact':'#contact'};
 const SR_TARGET=SR_PATH_MAP[location.pathname.toLowerCase().replace(/\/+$/,'')];
 if(SR_TARGET){
   if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -409,27 +403,6 @@ fetch(SR_API_BASE+'/cms/public').then(r=>r.ok?r.json():null).then(cms=>{
     if(pf)pf.innerHTML='<div class="lbl">Projects</div><h2>Published engineering projects.</h2><div class="grid">'+cms.publishedProjects.map((p,i)=>'<div class="card"><span class="num">'+p.projectCode+'</span><h3>'+p.title+'</h3><p>'+(p.description||'')+'</p></div>').join('')+'</div>';
   }
 }).catch(()=>{});
-/* Enquiry form: submits to real backend API (DB + Excel DB + Email log) with mailto fallback */
-$('enquiry').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const f=$('enquiry'),m=$('cmsg');
-  if(!validate(f,m))return;
-  const payload=Object.fromEntries(new FormData(f).entries());
-  m.classList.remove('bad');
-  m.textContent='Submitting enquiry securely...';
-  try{
-    const res=await fetch(SR_API_BASE+'/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    if(!res.ok)throw new Error('Server rejected request ('+res.status+')');
-    const data=await res.json();
-    m.textContent=data.message||('Enquiry received! Reference: '+data.enquiryCode);
-    f.reset();
-  }catch(err){
-    m.textContent='API offline — opening your email app as a backup.';
-    location.href='mailto:contact@standalonerobotics.in?subject='+encodeURIComponent('Project enquiry: '+payload.interest+' \u2014 '+payload.name)+'&body='+encodeURIComponent(formBody(f));
-  }
-});
-$('enquiry').addEventListener('input',e=>e.target.classList.remove('err'));
-$('waSend').onclick=()=>{const f=$('enquiry');if(!validate(f,$('cmsg')))return;$('cmsg').textContent='Opening WhatsApp with your project details.';window.open('https://wa.me/919884299100?text='+encodeURIComponent('Project enquiry:\n'+formBody(f)),'_blank','noopener')};
 </script>
 </body>
 </html>

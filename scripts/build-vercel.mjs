@@ -20,8 +20,9 @@ fs.cpSync(frontendDist, outDir, { recursive: true });
 // Rename React entry index.html -> portal.html so root index.html remains the corporate site
 fs.renameSync(path.join(outDir, 'index.html'), path.join(outDir, 'portal.html'));
 
-// Copy public corporate website & logo to public/
+// Copy public corporate website, enquiry page & logo to public/
 fs.copyFileSync(path.join(root, 'index.html'), path.join(outDir, 'index.html'));
+fs.copyFileSync(path.join(root, 'enquiry.html'), path.join(outDir, 'enquiry.html'));
 const logoFile = 'Standalone Robotics Pvt Ltd - Logo.jpg';
 if (fs.existsSync(path.join(root, logoFile))) {
   fs.copyFileSync(path.join(root, logoFile), path.join(outDir, logoFile));

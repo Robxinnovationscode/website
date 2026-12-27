@@ -10,7 +10,7 @@
     { "source": "/industries", "destination": "/index.html" },
     { "source": "/careers", "destination": "/index.html" },
     { "source": "/careers/apply", "destination": "/index.html" },
-    { "source": "/enquiry", "destination": "/index.html" },
+    { "source": "/enquiry", "destination": "/enquiry.html" },
     { "source": "/contact", "destination": "/index.html" },
     { "source": "/login", "destination": "/portal.html" },
     { "source": "/admin", "destination": "/portal.html" },

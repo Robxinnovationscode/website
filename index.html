@@ -348,9 +348,22 @@ const SR_PORTAL_BASE=SR_IS_LOCAL?'http://localhost:5173':'';
 if($('portalLoginLink'))$('portalLoginLink').href=SR_PORTAL_BASE+'/login';
 if($('trackAppLink'))$('trackAppLink').href=SR_PORTAL_BASE+'/careers/application-status';
 document.querySelectorAll('.portal-link').forEach(a=>{a.href=SR_PORTAL_BASE+a.dataset.route});
-const SR_PATH_MAP={'/about':'#about','/technology':'#technology','/products':'#products','/solutions':'#solutions','/industries':'#industries','/projects':'#projects','/careers':'#careers','/careers/apply':'#careers','/enquiry':'#contact','/contact':'#contact'};
-const SR_TARGET=SR_PATH_MAP[location.pathname.replace(/\/+$/,'')];
-if(SR_TARGET){const el=document.querySelector(SR_TARGET);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),80);}
+const SR_PATH_MAP={'/about':'#about','/technology':'#technology','/products':'#products','/solutions':'#solutions','/industries':'#industries','/projects':'#projects','/careers':'#careers','/careers/apply':'#apply','/enquiry':'#enquiry','/contact':'#contact'};
+const SR_TARGET=SR_PATH_MAP[location.pathname.toLowerCase().replace(/\/+$/,'')];
+if(SR_TARGET){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  const scrollToTarget=()=>{
+    const el=document.querySelector(SR_TARGET);
+    if(!el)return;
+    const sec=el.closest('section.s')||el;
+    sec.classList.add('in');
+    sec.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));
+    const y=el.getBoundingClientRect().top+window.scrollY-90;
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  };
+  requestAnimationFrame(()=>setTimeout(scrollToTarget,120));
+  window.addEventListener('load',()=>setTimeout(scrollToTarget,60),{once:true});
+}
 fetch(SR_API_BASE+'/health').then(r=>r.ok?r.json():null).then(h=>{
   const pill=$('apiStatus'),txt=$('apiStatusText');
   if(!pill||!txt)return;

@@ -29,6 +29,8 @@
     { "source": "/tasks/:path*", "destination": "/portal.html" },
     { "source": "/worktime", "destination": "/portal.html" },
     { "source": "/workspace", "destination": "/portal.html" },
+    { "source": "/verify", "destination": "/portal.html" },
+    { "source": "/verify/:path*", "destination": "/portal.html" },
     { "source": "/careers/:path*", "destination": "/portal.html" }
   ]
 }

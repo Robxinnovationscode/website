@@ -71,6 +71,7 @@ export class ExcelSyncService {
       workSessions,
       cmsContent,
       workspaceMessages,
+      certificates,
     ] = await Promise.all([
       this.prisma.user.findMany({
         include: { userRoles: { include: { role: true } } },
@@ -171,6 +172,9 @@ export class ExcelSyncService {
         include: { author: true },
         orderBy: { createdAt: 'desc' },
         take: 500,
+      }),
+      this.prisma.certificateRecord.findMany({
+        orderBy: { serialNumber: 'asc' },
       }),
     ]);
 
@@ -872,6 +876,32 @@ export class ExcelSyncService {
         pinned: m.isPinned ? 'Yes' : 'No',
         body: m.body,
         createdAt: fmtDate(m.createdAt),
+      })),
+    );
+
+    // 27. Certificates Registry
+    addSheet(
+      'Certificates',
+      NAVY,
+      [
+        { header: 'Serial Number', key: 'serialNumber', width: 15 },
+        { header: 'Certificate ID', key: 'certificateId', width: 20 },
+        { header: 'Verification Code', key: 'verificationCode', width: 20 },
+        { header: 'Recipient Name', key: 'recipientName', width: 30 },
+        { header: 'Start Date', key: 'startDate', width: 14 },
+        { header: 'End Date', key: 'endDate', width: 14 },
+        { header: 'Generated Date', key: 'generatedDate', width: 16 },
+        { header: 'Status', key: 'status', width: 12 },
+      ],
+      certificates.map((c) => ({
+        serialNumber: c.serialNumber,
+        certificateId: c.certificateId,
+        verificationCode: c.verificationCode,
+        recipientName: c.recipientName,
+        startDate: c.startDate,
+        endDate: c.endDate,
+        generatedDate: c.generatedDate,
+        status: c.status,
       })),
     );
 

@@ -619,3 +619,19 @@ model WorkspaceMessage {
 
   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
 }
+
+// ---------- DIGITAL CERTIFICATE VERIFICATION SYSTEM ----------
+model CertificateRecord {
+  id               String   @id @default(uuid())
+  serialNumber     Int      @unique
+  certificateId    String   @unique // e.g. SR-2026-000001
+  verificationCode String   @unique // e.g. SRV-8F3K-92LX
+  recipientName    String
+  startDate        String   // YYYY-MM-DD
+  endDate          String   // YYYY-MM-DD
+  generatedDate    String   // YYYY-MM-DD
+  status           String   @default("ACTIVE") // ACTIVE | REVOKED
+  createdById      String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

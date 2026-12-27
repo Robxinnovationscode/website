@@ -24,6 +24,8 @@ import { WorktimePage } from './pages/WorktimePage';
 import { WorkspacePage } from './pages/WorkspacePage';
 import { ApplicationStatusPage } from './pages/ApplicationStatusPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { VerifyCertificatePage } from './pages/VerifyCertificatePage';
+import { CertificatesAdminPage } from './pages/CertificatesAdminPage';
 
 function Protected({
   children,
@@ -52,6 +54,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/verify" element={<VerifyCertificatePage />} />
+          <Route path="/verify/:code" element={<VerifyCertificatePage />} />
           <Route path="/careers/application-status" element={<ApplicationStatusPage />} />
           <Route path="/" element={<HomeRedirect />} />
 
@@ -64,6 +68,7 @@ export default function App() {
           <Route path="/admin/worktime" element={<Protected adminOnly><WorktimePage /></Protected>} />
           <Route path="/admin/drive" element={<Protected adminOnly><DrivePage /></Protected>} />
           <Route path="/admin/analytics" element={<Protected adminOnly><AnalyticsPage /></Protected>} />
+          <Route path="/admin/certificates" element={<Protected adminOnly><CertificatesAdminPage /></Protected>} />
           <Route path="/admin/website" element={<Protected adminOnly><CmsAdminPage /></Protected>} />
           <Route path="/admin/emails" element={<Protected adminOnly><EmailLogsPage /></Protected>} />
 

@@ -25,6 +25,7 @@ export class RateLimitGuard implements CanActivate {
       path.includes('auth/login') ||
       path.includes('auth/forgot-password') ||
       path.includes('auth/google') ||
+      path.includes('certificates/verify') ||
       path.includes('enquiries') ||
       path.includes('applications');
 

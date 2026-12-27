@@ -18,6 +18,7 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  ShieldCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -97,6 +98,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         { to: '/admin/worktime', label: 'Worktime', icon: Clock },
         { to: '/workspace', label: 'Workspace', icon: MessageSquare },
         { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
+        { to: '/admin/certificates', label: 'Certificates', icon: ShieldCheck },
         { to: '/admin/drive', label: 'Drive & Excel DB', icon: FileSpreadsheet },
         { to: '/admin/website', label: 'Website CMS', icon: Globe },
         { to: '/admin/emails', label: 'Email Logs', icon: Mail },

@@ -22,6 +22,7 @@ import { ClientsModule } from './clients/clients.module';
 import { WorktimeModule } from './worktime/worktime.module';
 import { CmsModule } from './cms/cms.module';
 import { WorkspaceModule } from './workspace/workspace.module';
+import { CertificatesModule } from './certificates/certificates.module';
 import { AuthGuard } from './common/guards/auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { RateLimitGuard } from './common/guards/rate-limit.guard';
@@ -72,6 +73,7 @@ class HealthController {
     WorktimeModule,
     CmsModule,
     WorkspaceModule,
+    CertificatesModule,
   ],
   controllers: [HealthController],
   providers: [

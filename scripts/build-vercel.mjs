@@ -8,9 +8,7 @@ const frontendDist = path.join(frontendDir, 'dist');
 const outDir = path.join(root, 'public');
 
 console.log('1. Installing & building React portal (frontend/)...');
-if (!fs.existsSync(path.join(frontendDir, 'node_modules'))) {
-  execSync('npm install', { cwd: frontendDir, stdio: 'inherit' });
-}
+execSync('npm install --no-audit --no-fund', { cwd: frontendDir, stdio: 'inherit' });
 execSync('npm run build', { cwd: frontendDir, stdio: 'inherit' });
 
 console.log('2. Assembling unified Vercel output in public/...');

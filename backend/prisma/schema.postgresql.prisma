@@ -1,4 +1,4 @@
-﻿// Standalone Robotics Pvt. Ltd. â€” Central Relational Schema
+// Standalone Robotics Pvt. Ltd. â€” Central Relational Schema
 // Local dev uses SQLite (`file:./dev.db`). For production PostgreSQL:
 // 1. Change provider below from "sqlite" to "postgresql"
 // 2. Set DATABASE_URL to your PostgreSQL connection string in .env

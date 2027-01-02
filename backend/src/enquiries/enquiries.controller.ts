@@ -47,7 +47,9 @@ export class EnquiriesController {
       this.config.get<string>('GOOGLE_ENQUIRY_SHEET_ID') ||
       '1Q9umfZNLTYALgFm6gWGbvNySLHfmLV0C008Tu6YhqEo';
     const saJson = this.config.get<string>('GOOGLE_SERVICE_ACCOUNT_JSON');
-    const webhookUrl = this.config.get<string>('ENQUIRY_SHEET_WEBHOOK_URL');
+    const webhookUrl =
+      this.config.get<string>('ENQUIRY_SHEET_WEBHOOK_URL') ||
+      'https://script.google.com/macros/s/AKfycbxpsQSHKORorzjatikq7HmefaLCiWe_bUpYT13ZDGOAWqTlUI9GTc3ss6ss5bjuGNpx/exec';
 
     if (saJson && sheetId) {
       try {
@@ -119,7 +121,8 @@ export class EnquiriesController {
       try {
         const res = await fetch(webhookUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             enquiryId: enquiry.enquiryCode,
             enquiryType: enquiry.interest,
